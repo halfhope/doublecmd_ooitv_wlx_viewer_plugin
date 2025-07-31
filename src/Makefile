@@ -8,9 +8,9 @@ VIEWER_CXXFLAGS 		= -m32 -Wall
 VIEWER_INCLUDES 		= -I${VIEWER_HEADERS} -I/usr/lib/X11 -I/usr/include/Xm
 VIEWER_LIBS 			= -lX11 -lXm -lXt -L${VIEWER_REDIST} -lsc_vw
 
-PLUGIN_CXXFLAGS 		= -Wall -fPIC -shared -Wl,--no-as-needed $(shell pkg-config --cflags Qt6Core Qt6Widgets Qt6Gui Qt6Network)
+PLUGIN_CXXFLAGS 		= -Wall -fPIC -shared -Wl,--no-as-needed $(shell pkg-config --cflags Qt6Core Qt6Widgets Qt6Gui)
 PLUGIN_INCLUDES 		= -I${DOUBLECMD_PLUGIN_SDK} -I/usr/lib/X11 -I/usr/include/Xm
-PLUGIN_LIBS				= $(shell pkg-config --libs Qt6Core Qt6Widgets Qt6Gui Qt6Network) -lX11
+PLUGIN_LIBS				= $(shell pkg-config --libs Qt6Core Qt6Widgets Qt6Gui) -lX11
 
 PLUGIN_NAME 			= "oitv_viewer_qt.wlx"
 PLUGIN_DETECT_STRING 	= EXT=\"*\"
