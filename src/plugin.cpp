@@ -1,10 +1,10 @@
 #include <QtWidgets/QWidget>
-#include <QProcess>
-#include <QFile>
-#include <QTextStream>
-#include <QDateTime>
-#include <QDebug>
-#include <QSettings>
+#include <QtCore/QProcess>
+#include <QtCore/QFile>
+#include <QtCore/QTextStream>
+#include <QtCore/QDateTime>
+#include <QtCore/QDebug>
+#include <QtCore/QSettings>
 #include <X11/Xlib.h>
 #include <sys/socket.h>
 #include <errno.h>
@@ -135,7 +135,7 @@ HWND DCPCALL ListLoad(HWND parentWin, char* fileToLoad, int showFlags) {
     container->setMinimumSize(defaultWidgetWidth, defaultWidgetHeight);
     container->resize(defaultWidgetWidth, defaultWidgetHeight);
     container->show();
-    Window containerWin = container->winId();
+    WId containerWin = container->winId(); 
     LOG(QString("Created container with winId: %1").arg(containerWin));
 
     displayHandle = XOpenDisplay(NULL);
@@ -163,10 +163,11 @@ HWND DCPCALL ListLoad(HWND parentWin, char* fileToLoad, int showFlags) {
         LOG(QString("Starting viewer with args: %1").arg(args.join(" ")));
         viewerProcess->start(viewerPath, args);
 
-        // QObject::connect(viewerProcess, &QProcess::finished, [=](int exitCode, QProcess::ExitStatus exitStatus) {
-        //     LOG(QString("Viewer process finished with code %1, status %2").arg(exitCode).arg(exitStatus));
-        //     ListCloseWindow((HWND)container);
-        // });
+        // QObject::connect(viewerProcess, static_cast<void (QProcess::*)(int, QProcess::ExitStatus)>(&QProcess::finished),
+        //     [=](int exitCode, QProcess::ExitStatus exitStatus) {
+        //         LOG(QString("Viewer process finished with code %1, status %2").arg(exitCode).arg(exitStatus));
+        //         ListCloseWindow((HWND)container);
+        //     });
 
         if (!viewerProcess->waitForStarted(5000)) {
             LOG(QString("Failed to start viewer: %1").arg(viewerProcess->errorString()));

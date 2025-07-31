@@ -8,9 +8,9 @@ VIEWER_CXXFLAGS 		= -m32 -Wall
 VIEWER_INCLUDES 		= -I${VIEWER_HEADERS} -I/usr/lib/X11 -I/usr/include/Xm
 VIEWER_LIBS 			= -lX11 -lXm -lXt -L${VIEWER_REDIST} -lsc_vw
 
-PLUGIN_CXXFLAGS 		= -Wall -fPIC -shared -Wl,--no-as-needed $(shell pkg-config --cflags Qt6Core Qt6Widgets Qt6Gui)
+PLUGIN_CXXFLAGS 		= -Wall -fPIC -shared -Wl,--no-as-needed $(shell pkg-config --cflags Qt5Core Qt5Widgets Qt5Gui)
 PLUGIN_INCLUDES 		= -I${DOUBLECMD_PLUGIN_SDK} -I/usr/lib/X11 -I/usr/include/Xm
-PLUGIN_LIBS				= $(shell pkg-config --libs Qt6Core Qt6Widgets Qt6Gui) -lX11
+PLUGIN_LIBS				= $(shell pkg-config --libs Qt5Core Qt5Widgets Qt5Gui) -lX11
 
 PLUGIN_NAME 			= "oitv_viewer_qt.wlx"
 PLUGIN_DETECT_STRING 	= EXT=\"*\"
@@ -21,7 +21,7 @@ viewer:
 	$(CXX) viewer.cpp -o ./viewer $(VIEWER_CXXFLAGS) $(VIEWER_INCLUDES) $(VIEWER_LIBS)
 
 plugin: 
-	$(CXX) plugin.cpp -o ./${PLUGIN_NAME} $(PLUGIN_CXXFLAGS) $(PLUGIN_CXXFLAGS) $(PLUGIN_INCLUDES) $(PLUGIN_LIBS) -D'PLUGNAME="{$PLUGIN_NAME}"' -D'DETECT_STRING="$(PLUGIN_DETECT_STRING)"'
+	$(CXX) plugin.cpp -o ./${PLUGIN_NAME} $(PLUGIN_CXXFLAGS) $(PLUGIN_INCLUDES) $(PLUGIN_LIBS) -D'PLUGNAME="${PLUGIN_NAME}"' -D'DETECT_STRING="$(PLUGIN_DETECT_STRING)"'
 
 clean:
 	rm -f *.o viewer *.wlx
